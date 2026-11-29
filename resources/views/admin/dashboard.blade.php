@@ -75,6 +75,20 @@
         </div>
     </div>
 
+    {{-- Manage Accounts card (Member 1) --}}
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 card-link">
+            <div class="card-body">
+                <h5 class="fw-bold">Manage Accounts</h5>
+                <p class="text-muted mb-0">
+                    Create staff accounts, disable them, or unlock them.
+                </p>
+                <a href="{{ route('admin.users.index') }}"
+                   class="stretched-link" aria-label="Manage Accounts"></a>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 @endsection
