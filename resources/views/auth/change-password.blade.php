@@ -1,6 +1,21 @@
 @extends('layouts.app')
 
 @section('content')
+
+<style>
+    /* the input boxes, same style as the login page */
+    .field {
+        border: 1px solid #d8d2dc;
+        border-radius: 4px;
+        height: 40px;
+        font-size: 14px;
+    }
+    .field:focus {
+        border-color: #371c4b;
+        box-shadow: none;
+    }
+</style>
+
 <div class="row justify-content-center">
     <div class="col-md-6">
 
@@ -29,12 +44,12 @@
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Current password</label>
-                        <input type="password" name="current_password" class="form-control" required>
+                        <input type="password" name="current_password" class="form-control field" required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">New password</label>
-                        <input type="password" name="new_password" id="newPassword" class="form-control" required>
+                        <input type="password" name="new_password" id="newPassword" class="form-control field" required>
                         @error('new_password') <small class="text-danger">{{ $message }}</small> @enderror
 
                         {{-- THIS PART IS THE PASSWORD STRENGTH METER --}}
@@ -46,17 +61,20 @@
 
                     <div class="mb-4">
                         <label class="form-label small fw-semibold">Confirm new password</label>
-                        <input type="password" name="new_password_confirmation" class="form-control" required>
+                        <input type="password" name="new_password_confirmation" class="form-control field" required>
                     </div>
 
-                    <button class="btn btn-purple w-100">Change Password</button>
+                    <button class="btn w-100 fw-semibold text-white"
+                            style="background:#371c4b; border-radius:4px; height:40px;">
+                        Change Password
+                    </button>
                 </form>
 
                 {{-- back button so the user is not stuck on this page --}}
-                <div class="text-center mt-3">
+                <div class="mt-3">
                     <a href="{{ route('dashboard') }}"
-                       class="btn btn-sm"
-                       style="border:1px solid var(--purple); color:var(--purple); border-radius:2px;">
+                       class="btn w-100 fw-semibold d-flex align-items-center justify-content-center"
+                       style="border:1px solid #371c4b; color:#371c4b; border-radius:4px; height:40px;">
                         ← Back to dashboard
                     </a>
                 </div>

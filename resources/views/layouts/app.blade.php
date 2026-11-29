@@ -11,11 +11,11 @@
     <style>
         /* our colors, written once and reused everywhere */
         :root {
-            --purple:      #6d28d9;
-            --purple-dark: #563098;
-            --paper:       #f7f6f3;   /* light paper color for the background */
-            --ink:         #2b2b2b;   /* dark gray, softer than pure black */
-        }
+    --purple:      #371c4b;
+    --purple-dark: #26133a;
+    --paper:       #efece6;
+    --ink:         #2b2b2b;
+}
 
         body {
             background-color: var(--paper);
