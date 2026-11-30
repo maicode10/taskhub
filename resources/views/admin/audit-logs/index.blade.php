@@ -10,7 +10,7 @@
         </p>
     </div>
 
-    <a href="{{ route('dashboard') }}" class="btn btn-outline-secondary">
+    <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">
         Back to Dashboard
     </a>
 </div>
@@ -71,7 +71,19 @@
                             </td>
 
                             <td>
-                                <span class="badge bg-primary">
+                                @php
+                                    $actionClass = match($log->action) {
+                                        'task_verified'      => 'bg-success',
+                                        'task_rejected',
+                                        'task_deleted'       => 'bg-danger',
+                                        'task_created'       => 'bg-primary',
+                                        'task_submitted'     => 'bg-info text-dark',
+                                        'task_stage_updated' => 'bg-secondary',
+                                        'task_updated'       => 'bg-warning text-dark',
+                                        default              => 'bg-dark',
+                                    };
+                                @endphp
+                                <span class="badge {{ $actionClass }}">
                                     {{ $log->action }}
                                 </span>
                             </td>

@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@use('App\Support\TaskStages')
 
 @section('content')
 
@@ -14,16 +15,13 @@
     </div>
 </div>
 
-{{-- SEARCH BOX: uses GET, so the text goes in the URL (?search=...).
-     The controller searches with Eloquent (prepared statements),
-     so SQL injection typed here does nothing. --}}
+{{-- SEARCH BOX: GET, searched with Eloquent (prepared statements) --}}
 <form action="{{ route('admin.tasks.index') }}" method="GET" class="mb-3 d-flex gap-2">
     <input type="text" name="search" value="{{ $search }}"
            class="form-control" placeholder="Search by title">
     <button class="btn btn-purple">Search</button>
 </form>
 
-{{-- Error from the search validation (for example, text longer than 100 characters) --}}
 @error('search')
     <div class="text-danger small mb-2">{{ $message }}</div>
 @enderror
@@ -37,54 +35,65 @@
                     <th>Assigned to</th>
                     <th>Priority</th>
                     <th>Status</th>
-                    <th>Progress</th>
+                    <th>Stage</th>
                     <th>Due</th>
                     <th>Action</th>
                 </tr>
             </thead>
             <tbody>
-            {{-- Loop through the tasks. @empty runs if there are none. --}}
             @forelse ($tasks as $task)
                 <tr>
                     {{-- {{ }} escapes the text, so <script> shows as plain text (blocks XSS) --}}
                     <td>{{ $task->title }}</td>
-
-                    {{-- assignee is the relationship in the Task model.
-                         "?? 'N/A'" avoids an error if the user was deleted. --}}
                     <td>{{ $task->assignee->name ?? 'N/A' }}</td>
                     <td>{{ ucfirst($task->priority) }}</td>
+                    <td>
+                        @php
+                            $badgeClass = match($task->status) {
+                                'verified'    => 'bg-success',
+                                'rejected'    => 'bg-danger',
+                                'submitted'   => 'bg-info text-dark',
+                                'in_progress' => 'bg-primary',
+                                'pending'     => 'bg-warning text-dark',
+                                default       => 'bg-secondary',
+                            };
+                        @endphp
+                        <span class="badge {{ $badgeClass }}">{{ str_replace('_', ' ', $task->status) }}</span>
+                    </td>
 
-                    {{-- Turns "in_progress" into "in progress" --}}
-                    <td><span class="badge bg-secondary">{{ str_replace('_', ' ', $task->status) }}</span></td>
-                    <td>{{ $task->progress }}%</td>
+                    {{-- stage name, plus the staff's reason when they chose "Other" --}}
+                    <td>
+                        {{ TaskStages::label($task->stage) }}
+                        @if ($task->stage === 'other' && $task->stage_note)
+                            <div class="small text-muted">Note: {{ $task->stage_note }}</div>
+                        @endif
+                    </td>
 
-                    {{-- ?-> avoids an error if due_date is empty --}}
                     <td>{{ $task->due_date?->format('M d, Y') }}</td>
 
                     <td>
-                        {{-- Verify and Reject only appear when staff already submitted --}}
-                        @if ($task->status === 'submitted')
+                        <a href="{{ route('admin.tasks.edit', $task->id) }}" class="btn btn-outline-secondary btn-sm">Edit</a>
 
-                            {{-- VERIFY: approves the task --}}
-                            <form action="{{ route('admin.tasks.verify', $task->id) }}"
-                                  method="POST" class="d-inline">
+                        <form action="{{ route('admin.tasks.destroy', $task->id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('Delete this task?');">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-outline-danger btn-sm">Delete</button>
+                        </form>
+
+                        {{-- verify and reject only when staff already submitted --}}
+                        @if ($task->status === 'submitted')
+                            <form action="{{ route('admin.tasks.verify', $task->id) }}" method="POST" class="d-inline">
                                 @csrf
                                 <button class="btn btn-success btn-sm">Verify</button>
                             </form>
 
-                            {{-- REJECT: needs a reason. The reason is saved in "remarks"
-                                 (encrypted by the Task model). "required" and "maxlength"
-                                 help the user, but the controller validates it again. --}}
-                            <form action="{{ route('admin.tasks.reject', $task->id) }}"
-                                  method="POST" class="d-flex gap-1 mt-1">
+                            <form action="{{ route('admin.tasks.reject', $task->id) }}" method="POST" class="d-flex gap-1 mt-1">
                                 @csrf
-                                <input type="text" name="remarks"
-                                       class="form-control form-control-sm"
+                                <input type="text" name="remarks" class="form-control form-control-sm"
                                        placeholder="Reason" required maxlength="500">
                                 <button class="btn btn-danger btn-sm">Reject</button>
                             </form>
-                        @else
-                            <span class="text-muted small">—</span>
                         @endif
                     </td>
                 </tr>
@@ -98,7 +107,6 @@
     </div>
 </div>
 
-{{-- Page numbers (10 tasks per page, set in the controller) --}}
 <div class="mt-3">
     {{ $tasks->links('pagination::bootstrap-5') }}
 </div>
