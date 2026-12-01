@@ -11,11 +11,11 @@
     <style>
         /* our colors, written once and reused everywhere */
         :root {
-    --purple:      #371c4b;
-    --purple-dark: #26133a;
-    --paper:       #efece6;
-    --ink:         #2b2b2b;
-}
+            --purple:      #371c4b;
+            --purple-dark: #26133a;
+            --paper:       #efece6;
+            --ink:         #2b2b2b;
+        }
 
         body {
             background-color: var(--paper);
@@ -70,6 +70,12 @@
 <div class="container">
     @yield('content')
 </div>
+
+{{-- Bootstrap JavaScript: needed for alert close buttons, dropdowns, etc. --}}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{{-- pages can add their own scripts here --}}
+@stack('scripts')
 
 </body>
 </html>
