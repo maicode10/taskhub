@@ -64,3 +64,4 @@ Route::middleware('auth')->group(function () {
 
 // MEMBER 3 - TASK ROUTES
 require __DIR__.'/tasks.php';
+require __DIR__.'/backup.php';

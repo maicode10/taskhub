@@ -88,7 +88,17 @@
             </div>
         </div>
     </div>
-
+    {{-- Backup and Restore card (Member 4) --}}
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 card-link">
+            <div class="card-body">
+                <h5 class="fw-bold">Backup and Restore</h5>
+                <p class="text-muted mb-0">Save a copy of the data or bring back an older copy.</p>
+                <a href="{{ route('admin.backups.index') }}"
+                   class="stretched-link" aria-label="Backup and Restore"></a>
+            </div>
+        </div>
+    </div>
 </div>
 
 @endsection

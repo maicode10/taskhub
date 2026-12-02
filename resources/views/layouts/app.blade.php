@@ -7,7 +7,8 @@
 
     <!-- Bootstrap, so we don't write a lot of CSS by hand -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <link rel="icon" type="image/png" href="{{ asset('images/Taskhub_logo.png') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <style>
         /* our colors, written once and reused everywhere */
         :root {
@@ -48,6 +49,7 @@
 <nav class="navbar navbar-expand-lg bg-purple navbar-dark mb-4">
     <div class="container">
         <a class="navbar-brand" href="/dashboard">
+            <img src="{{ asset('images/Taskhub_logo.png') }}" alt="TaskHub logo" height="32" class="me-2">
             <span class="fw-bold">MEDJ PRINT SHOP</span>
             <span class="small opacity-75">· TaskHub</span>
         </a>

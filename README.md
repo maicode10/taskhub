@@ -1,58 +1,72 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TaskHub – Centralized Task Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A task management system for MEDJ Print Shop (1 owner, 4 staff).
+Built with PHP (Laravel) and MySQL for IT311 Information Assurance and Security, Section IT3R2.
 
-## About Laravel
+## Requirements
+- PHP 8.4 or newer (the locked packages need it)
+- Composer
+- MySQL (for example from XAMPP) and phpMyAdmin
+- Git
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Installation
+1. Download the project: `git clone https://github.com/maicode10/taskhub.git`
+2. Start **MySQL** (for example in the XAMPP Control Panel).
+3. Open phpMyAdmin (http://localhost/phpmyadmin) and create an empty database named `taskhub`.
+4. Open a terminal in the project folder and run:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+       composer install
+       copy .env.example .env
+       php artisan key:generate
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+5. Open `.env` and set these lines (use `DB_PORT=3307` if that is your MySQL port):
 
-## Learning Laravel
+       APP_DEBUG=false
+       APP_TIMEZONE=Asia/Manila
+       SESSION_LIFETIME=15
+       DB_CONNECTION=mysql
+       DB_HOST=127.0.0.1
+       DB_PORT=3306
+       DB_DATABASE=taskhub
+       DB_USERNAME=root
+       DB_PASSWORD=
+       MYSQL_BIN_PATH=C:/xampp/mysql/bin
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+6. Create the tables and the test accounts:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+       php artisan migrate:fresh --seed
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+7. Start the system and open http://127.0.0.1:8000
 
-## Agentic Development
+       php artisan serve
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Test accounts (fake data only)
+| Role  | Email               | Password  |
+|-------|---------------------|-----------|
+| Admin | admin@taskhub.test  | Admin@123 |
+| Staff | mai@taskhub.test    | Staff@123 |
+| Staff | juve@taskhub.test   | Staff@123 |
+| Staff | eric@taskhub.test   | Staff@123 |
+| Staff | dani@taskhub.test   | Staff@123 |
 
-```bash
-composer require laravel/boost --dev
+## Security features
+- Login with bcrypt password hashing, password rules, and lockout after 5 wrong tries (15 minutes)
+- Session timeout after 15 minutes of no activity
+- Admin and Staff roles with page restrictions (403 for staff on admin pages)
+- Audit log and intrusion alert (admin only)
+- Input validation and SQL injection protection (Eloquent, prepared statements)
+- AES encryption of task remarks and staff status notes
+- Backup and restore (admin only)
+- CSRF tokens on every form, friendly error pages
 
-php artisan boost:install
-```
+## Backup and restore
+Log in as Admin, open **Backup and Restore** on the dashboard.
+- **Create Backup Now** saves a `.sql` file in `storage/app/private/backups`.
+- **Download** saves a copy you can keep on a flash drive.
+- **Restore** brings back an old copy. The system first saves the current data, then replaces it.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**Important:** task remarks are encrypted with the key in `.env` (`APP_KEY`). Keep a safe copy of `.env`.
+Without the same key, restored remarks cannot be read.
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Notes
+- Do not commit `.env` or backup files, they contain private data.

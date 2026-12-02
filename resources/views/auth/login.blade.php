@@ -83,7 +83,15 @@
 
                     <div class="mb-4">
                         <label style="font-size:12px; font-weight:500; color:#5c564e;">Password</label>
-                        <input type="password" name="password" class="form-control field" required>
+                    <div class="input-group">
+                        <input type="password" name="password" id="password" class="form-control field" required>
+                        <button type="button" class="btn btn-outline-secondary"
+                                tabindex="-1"
+                                aria-label="Show or hide password"
+                                onclick="const p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password'; this.innerHTML = p.type === 'password' ? '<i class=\'fa-regular fa-eye\'></i>' : '<i class=\'fa-regular fa-eye-slash\'></i>';">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
                         @error('password') <small class="text-danger">{{ $message }}</small> @enderror
                     </div>
 
