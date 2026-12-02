@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserController;
 
 // if somebody opens the website, send him to the login page
 Route::get('/', function () {
@@ -36,6 +37,22 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/admin/audit-logs', [AuditLogController::class, 'index'])
             ->name('admin.audit-logs.index');
+
+        // MEMBER 1 - MANAGE USER ACCOUNTS
+        Route::get('/admin/users', [UserController::class, 'index'])
+            ->name('admin.users.index');
+
+        Route::get('/admin/users/create', [UserController::class, 'create'])
+            ->name('admin.users.create');
+
+        Route::post('/admin/users', [UserController::class, 'store'])
+            ->name('admin.users.store');
+
+        Route::post('/admin/users/{user}/toggle', [UserController::class, 'toggleActive'])
+            ->name('admin.users.toggle');
+
+        Route::post('/admin/users/{user}/unlock', [UserController::class, 'unlock'])
+            ->name('admin.users.unlock');
     });
 
     // MEMBER 2 - STAFF DASHBOARD
@@ -44,3 +61,7 @@ Route::middleware('auth')->group(function () {
             ->name('staff.dashboard');
     });
 });
+
+// MEMBER 3 - TASK ROUTES
+require __DIR__.'/tasks.php';
+require __DIR__.'/backup.php';

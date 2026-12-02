@@ -14,6 +14,7 @@ class Task extends Model
 
     protected $casts = [
         'remarks'      => 'encrypted',
+        'stage_note'   => 'encrypted',
         'due_date'     => 'date',
         'submitted_at' => 'datetime',
         'verified_at'  => 'datetime',
