@@ -92,7 +92,7 @@ class BackupController extends Controller
             return back()->with('error', 'The backup failed. Please check that MySQL is running and try again.');
         }
 
-        Audit::log('backup_created', "Created backup file {$name}");
+        Audit::log('BACKUP_CREATED', "Created backup file {$name}");
 
         return back()->with('success', "Backup created: {$name}");
     }
@@ -139,7 +139,7 @@ class BackupController extends Controller
             return back()->with('error', 'The restore failed. A backup of your current data was saved before the attempt. Please try again.');
         }
 
-        Audit::log('backup_restored', "Restored the database from {$file}");
+        Audit::log('BACKUP_RESTORED', "Restored the database from {$file}");
 
         return back()->with('success', "Database restored from {$file}");
     }
@@ -154,7 +154,7 @@ class BackupController extends Controller
             return back()->with('error', 'That backup file was not found.');
         }
 
-        Audit::log('backup_downloaded', "Downloaded backup file {$file}");
+        Audit::log('BACKUP_DOWNLOADED', "Downloaded backup file {$file}");
 
         return response()->download($path);
     }
