@@ -56,7 +56,7 @@ class TaskController extends Controller
         // Get assigned staff name cleanly for audit log
         $assignedName = $task->assignee->name ?? 'staff';
 
-        Audit::log('task_created', "Created task \"{$task->title}\" for {$assignedName}");
+        Audit::log('TASK_CREATED', "Created task \"{$task->title}\" for {$assignedName}");
 
         return redirect()->route('admin.tasks.index')
             ->with('success', 'Task created and assigned successfully.');
@@ -77,7 +77,7 @@ class TaskController extends Controller
         // list which fields changed (names only, never the values)
         $changed = collect($task->getChanges())->except('updated_at')->keys()->implode(', ') ?: 'nothing';
 
-        Audit::log('task_updated', "Edited task \"{$task->title}\". Fields changed: {$changed}");
+        Audit::log('TASK_UPDATED', "Edited task \"{$task->title}\". Fields changed: {$changed}");
 
         return redirect()->route('admin.tasks.index')->with('success', 'Task updated.');
     }
@@ -89,7 +89,7 @@ class TaskController extends Controller
 
         $task->delete();
 
-        Audit::log('task_deleted', "Deleted task \"{$title}\"");
+        Audit::log('TASK_DELETED', "Deleted task \"{$title}\"");
 
         return redirect()->route('admin.tasks.index')->with('success', 'Task deleted.');
     }
@@ -104,7 +104,7 @@ class TaskController extends Controller
 
         $task->update(['status' => 'verified', 'verified_at' => now()]);
 
-        Audit::log('task_verified', "Verified task \"{$task->title}\"");
+        Audit::log('TASK_VERIFIED', "Verified task \"{$task->title}\"");
 
         return back()->with('success', 'Task verified.');
     }
@@ -127,7 +127,7 @@ class TaskController extends Controller
         // remarks is encrypted automatically by the cast in the Task model
         $task->update(['status' => 'rejected', 'remarks' => $data['remarks']]);
 
-        Audit::log('task_rejected', "Rejected task \"{$task->title}\". Reason saved encrypted.");
+        Audit::log('TASK_REJECTED', "Rejected task \"{$task->title}\". Reason saved encrypted.");
 
         return back()->with('success', 'Task sent back to staff.');
     }
@@ -170,7 +170,7 @@ class TaskController extends Controller
         $task->save();
 
         // log the stage name only, never the typed note
-        Audit::log('task_stage_updated',
+        Audit::log('TASK_STAGE_UPDATED',
             "Changed the stage of task \"{$task->title}\" to \"" . TaskStages::label($task->stage) . '"');
 
         return back()->with('success', 'Stage updated.');
@@ -187,7 +187,7 @@ class TaskController extends Controller
 
         $task->update(['status' => 'submitted', 'submitted_at' => now()]);
 
-        Audit::log('task_submitted', "Submitted task \"{$task->title}\" for verification");
+        Audit::log('TASK_SUBMITTED', "Submitted task \"{$task->title}\" for verification");
 
         return back()->with('success', 'Task submitted for verification.');
     }
