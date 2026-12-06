@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('content')
@@ -72,19 +73,31 @@
 
                             <td>
                                 @php
-                                    $actionClass = match($log->action) {
-                                        'task_verified'      => 'bg-success',
-                                        'task_rejected',
-                                        'task_deleted'       => 'bg-danger',
-                                        'task_created'       => 'bg-primary',
-                                        'task_submitted'     => 'bg-info text-dark',
-                                        'task_stage_updated' => 'bg-secondary',
-                                        'task_updated'       => 'bg-warning text-dark',
-                                        default              => 'bg-dark',
+                                    $action = strtolower(trim($log->action));
+
+                                    $actionClass = match(true) {
+                                        str_contains($action, 'failed'),
+                                        str_contains($action, 'rejected'),
+                                        str_contains($action, 'deleted'),
+                                        str_contains($action, 'blocked')
+                                            => 'bg-danger',
+
+                                        str_contains($action, 'backup'),
+                                        str_contains($action, 'update'),
+                                        str_contains($action, 'restor'),
+                                        in_array($action, [
+                                            'task_verified',
+                                            'task_created',
+                                            'task_submitted',
+                                        ])
+                                            => 'bg-success',
+
+                                        default => 'bg-primary',
                                     };
                                 @endphp
+
                                 <span class="badge {{ $actionClass }}">
-                                    {{ $log->action }}
+                                    {{ strtoupper(str_replace('_', ' ', $log->action)) }}
                                 </span>
                             </td>
 
