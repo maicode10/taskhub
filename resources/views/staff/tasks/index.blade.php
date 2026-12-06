@@ -18,18 +18,18 @@
 
         $badgeClass = match($task->status) {
             'verified'    => 'bg-success',
-            'rejected'    => 'bg-danger text-white',
+            'rejected'    => 'bg-danger',
             'submitted'   => 'bg-info text-dark',
-            'in_progress' => 'bg-primary text-white',
-            'pending'     => 'bg-warning text-dark',
-            default       => 'bg-secondary text-white',
+            'in_progress' => 'bg-warning text-dark',
+            'pending'     => 'bg-secondary',
+            default       => 'bg-secondary',
         };
     @endphp
 
     <div class="card mb-3">
         <div class="card-header bg-purple text-white d-flex justify-content-between align-items-center">
             <span class="fw-bold">{{ $task->title }}</span>
-            <span class="badge {{ $badgeClass }}">{{ str_replace('_', ' ', $task->status) }}</span>
+            <span class="badge {{ $badgeClass }}">{{ ucfirst(str_replace('_', ' ', $task->status)) }}</span>
         </div>
 
         <div class="card-body">
@@ -88,7 +88,7 @@
                     @endif
                 </form>
 
-                {{-- MOGAWAS LAMANG ANG SUBMIT KUNG HUMAN NA JUD (Ready for pickup o Other) --}}
+                {{-- Submit appears only when the job is Ready for pickup or Other --}}
                 @if (in_array($task->stage, ['ready_for_pickup', 'other']) && $task->status === 'in_progress')
                     <form action="{{ route('staff.tasks.submit', $task->id) }}" method="POST" class="mt-2">
                         @csrf

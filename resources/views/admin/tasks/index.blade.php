@@ -53,12 +53,12 @@
                                 'verified'    => 'bg-success',
                                 'rejected'    => 'bg-danger',
                                 'submitted'   => 'bg-info text-dark',
-                                'in_progress' => 'bg-primary',
-                                'pending'     => 'bg-warning text-dark',
+                                'in_progress' => 'bg-warning text-dark',
+                                'pending'     => 'bg-secondary',
                                 default       => 'bg-secondary',
                             };
                         @endphp
-                        <span class="badge {{ $badgeClass }}">{{ str_replace('_', ' ', $task->status) }}</span>
+                        <span class="badge {{ $badgeClass }}">{{ ucfirst(str_replace('_', ' ', $task->status)) }}</span>
                     </td>
 
                     {{-- stage name, plus the staff's reason when they chose "Other" --}}
@@ -74,12 +74,15 @@
                     <td>
                         <a href="{{ route('admin.tasks.edit', $task->id) }}" class="btn btn-outline-secondary btn-sm">Edit</a>
 
-                        <form action="{{ route('admin.tasks.destroy', $task->id) }}" method="POST" class="d-inline"
-                              onsubmit="return confirm('Delete this task?');">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-outline-danger btn-sm">Delete</button>
-                        </form>
+                        {{-- Opens the styled confirmation modal instead of browser confirm() --}}
+                        <button type="button"
+                                class="btn btn-outline-danger btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteTaskModal"
+                                data-url="{{ route('admin.tasks.destroy', $task->id) }}"
+                                data-title="{{ $task->title }}">
+                            Delete
+                        </button>
 
                         {{-- verify and reject only when staff already submitted --}}
                         @if ($task->status === 'submitted')
@@ -110,5 +113,45 @@
 <div class="mt-3">
     {{ $tasks->links('pagination::bootstrap-5') }}
 </div>
+
+{{-- Styled Delete Confirmation Modal matching MEDJ Print Shop theme --}}
+<div class="modal fade" id="deleteTaskModal" tabindex="-1" aria-labelledby="deleteTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 4px; border: 1px solid #ddd;">
+            <div class="modal-header bg-purple text-white py-2" style="border-radius: 3px 3px 0 0;">
+                <h6 class="modal-title fw-bold mb-0" id="deleteTaskModalLabel">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>Confirm Delete
+                </h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="mb-1">Are you sure you want to delete <strong id="deleteTaskTitle"></strong>?</p>
+                <p class="small text-muted mb-0">This action cannot be undone and will be recorded in the audit log.</p>
+            </div>
+
+            <div class="modal-footer py-2" style="background-color: var(--paper);">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteTaskForm" method="POST" class="d-inline">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger btn-sm">Yes, Delete Task</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+    // Pass the clicked task's title and delete URL into the single modal safely
+    document.getElementById('deleteTaskModal').addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+        // textContent sets plain text (never HTML), keeping XSS blocked
+        document.getElementById('deleteTaskTitle').textContent = '"' + button.getAttribute('data-title') + '"';
+        document.getElementById('deleteTaskForm').action = button.getAttribute('data-url');
+    });
+</script>
+@endpush
 
 @endsection
