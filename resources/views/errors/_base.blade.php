@@ -6,10 +6,10 @@
     <title>{{ $title }} — TaskHub</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background-color: #f7f6f3; color: #2b2b2b; }
-        .code { font-size: 5rem; font-weight: 700; color: #6d28d9; }
-        .btn-purple { background-color: #6d28d9; color: #fff; border: none; }
-        .btn-purple:hover { background-color: #563098; color: #fff; }
+        body { background-color: #efece6; color: #2b2b2b; }
+        .code { font-size: 5rem; font-weight: 700; color: #371c4b; }
+        .btn-purple { background-color: #371c4b; color: #fff; border: none; }
+        .btn-purple:hover { background-color: #26133a; color: #fff; }
     </style>
 </head>
 <body>
