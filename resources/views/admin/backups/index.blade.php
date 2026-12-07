@@ -65,12 +65,15 @@
                             <a href="{{ route('admin.backups.download', $backup['name']) }}"
                                class="btn btn-sm btn-outline-secondary">Download</a>
 
-                            <form action="{{ route('admin.backups.restore', $backup['name']) }}"
-                                  method="POST" class="d-inline"
-                                  onsubmit="return confirm('Restore this backup? The current data will be replaced. A new backup of the current data is saved first.');">
-                                @csrf
-                                <button type="submit" class="btn btn-sm btn-danger">Restore</button>
-                            </form>
+                            {{-- Opens the styled confirmation modal instead of browser confirm() --}}
+                            <button type="button"
+                                    class="btn btn-sm btn-danger"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#restoreBackupModal"
+                                    data-url="{{ route('admin.backups.restore', $backup['name']) }}"
+                                    data-name="{{ $backup['name'] }}">
+                                Restore
+                            </button>
                         </td>
                     </tr>
                 @empty
@@ -84,5 +87,48 @@
         </table>
     </div>
 </div>
+
+{{-- Styled Restore Confirmation Modal matching MEDJ Print Shop theme --}}
+<div class="modal fade" id="restoreBackupModal" tabindex="-1" aria-labelledby="restoreBackupModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 4px; border: 1px solid #ddd;">
+            <div class="modal-header bg-purple text-white py-2" style="border-radius: 3px 3px 0 0;">
+                <h6 class="modal-title fw-bold mb-0" id="restoreBackupModalLabel">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>Confirm Restore
+                </h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="mb-2">Restore <strong id="restoreBackupName"></strong>?</p>
+                <p class="small text-muted mb-0">
+                    The current data will be replaced. A new backup of the current data is saved first.
+                </p>
+            </div>
+
+            <div class="modal-footer py-2" style="background-color: var(--paper);">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <form id="restoreBackupForm" method="POST" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-danger btn-sm"
+                            onclick="this.disabled = true; this.form.submit();">
+                        Yes, Restore Backup
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+    // Pass the clicked backup file name and restore URL into the modal safely
+    document.getElementById('restoreBackupModal').addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+        document.getElementById('restoreBackupName').textContent = button.getAttribute('data-name');
+        document.getElementById('restoreBackupForm').action = button.getAttribute('data-url');
+    });
+</script>
+@endpush
 
 @endsection
