@@ -51,7 +51,7 @@ Built with PHP (Laravel) and MySQL for IT311 Information Assurance and Security,
 
 ## Security features
 - Login with bcrypt password hashing, password rules, and lockout after 5 wrong tries (15 minutes)
-- Session timeout after 15 minutes of no activity
+- Session timeout after 2 hours of no activity
 - Admin and Staff roles with page restrictions (403 for staff on admin pages)
 - Audit log and intrusion alert (admin only)
 - Input validation and SQL injection protection (Eloquent, prepared statements)
