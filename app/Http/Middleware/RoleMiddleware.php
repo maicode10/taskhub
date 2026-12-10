@@ -25,7 +25,7 @@ class RoleMiddleware
 
             // Prevent duplicate entries within 3 seconds
             $recentLog = AuditLog::where('user_id', Auth::id())
-                ->where('action', 'access_blocked')
+                ->where('action', 'ACCESS_BLOCKED')
                 ->where('description', $description)
                 ->where('created_at', '>=', now()->subSeconds(3))
                 ->exists();
@@ -33,7 +33,7 @@ class RoleMiddleware
             if (!$recentLog) {
                 AuditLog::create([
                     'user_id' => Auth::id(),
-                    'action' => 'access_blocked',
+                    'action' => 'ACCESS_BLOCKED',
                     'description' => $description,
                     'ip_address' => $request->ip(),
                 ]);
